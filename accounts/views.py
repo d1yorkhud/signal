@@ -5,6 +5,8 @@ from django.contrib.auth.forms import UserCreationForm
 from .forms import LoginForm, UserRegistrationForm
 from django.views.generic import CreateView
 from django.urls import reverse_lazy
+from .models import Profile
+
 
 # Create your views here.
 
@@ -52,6 +54,7 @@ def user_register(request):
                 user_form.cleaned_data["password"]
             )
             new_user.save()
+            Profile.objects.create(user=new_user)
             context = {
                 "new_user": new_user
             }
