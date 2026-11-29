@@ -3,7 +3,7 @@
 
 {% block content %}
 <h1>Signing up new users</h1>
-<p>Submit the form to sign up:</p>
+<p>Submit the form to sign up: </p>
 
 <form method="post">{% csrf_token %}
     {{ user_form.as_p }}
