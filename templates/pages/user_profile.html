@@ -6,6 +6,7 @@
 <h3>Welcome, {{ user.username }}</h3>
 <h3><a href="{% url 'logout' %}">Logout</a></h3>
 <h2>About you</h2>
+<img src="{{profile.photo}}" alt="" width="50%">
 <label>email</label> <input value="{{ user.email }}" readonly><br>
 <label>name</label> <input value="{{ user.first_name }}" readonly><br>
 <label>last name</label> <input value="{{ user.last_name }}" readonly><br>

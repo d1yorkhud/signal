@@ -1,9 +1,10 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.forms import UserCreationForm
 from .forms import LoginForm, UserRegistrationForm, UserEditForm, ProfileEditForm
 from django.views.generic import CreateView
+from django.views.generic.base import View
 from django.urls import reverse_lazy
 from .models import Profile
 
@@ -37,8 +38,10 @@ def user_login(request):
 
 def dashboard_view(request):
     user = request.user
+    profile_info = Profile.objects.filter(user=user)
     context = {
-        'user': user
+        'user': user,
+        'profile': profile_info
     }
 
     return render(request, 'pages/user_profile.html', context)
@@ -89,4 +92,26 @@ def edit_user(request):
         user_form = UserEditForm(instance=request.user)
         profile_form = ProfileEditForm(instance=request.user.profile)
 
-    return render(request, 'account/profile_edit.html', {"user_form": user_form, 'profile_form': profile_form})
+        return render(request, 'account/profile_edit.html', {"user_form": user_form, 'profile_form': profile_form})
+
+
+
+class EditUserView(View):
+
+    def get(self, request):
+        user_form = UserEditForm(instance=request.user)
+        profile_form = ProfileEditForm(instance=request.user.profile)
+        
+        return render(request, 'account/profile_edit.html', {"user_form": user_form, 'profile_form': profile_form})
+        
+
+
+    def post(self, request):
+        user_form = UserEditForm(instance=request.user, data=request.POST)
+        profile_form = ProfileEditForm(instance=request.user.profile, 
+                                               data=request.POST,
+                                               files=request.FILES)
+        if user_form.is_valid() and profile_form.is_valid():
+            user_form.save()
+            profile_form.save()
+            return redirect('user_profile')
