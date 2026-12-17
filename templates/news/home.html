@@ -169,6 +169,7 @@
         <!-- we will come back, fool -->
         <div>
                         {% if request.user.is_authenticated %}
+                        <p><a href="{% url 'logout' %}" style="color: palevioletred;">Logout</a></p>
                         <p> <a href="{% url 'user_profile' %}" style="color: blue;">My profile</a> </p>
                         {% else %}
                         <p><a href="{% url 'login' %}" style="color: yellowgreen;"></a></p>
