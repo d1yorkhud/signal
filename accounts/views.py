@@ -41,7 +41,7 @@ def user_login(request):
 @login_required
 def dashboard_view(request):
     user = request.user
-    profile_info = Profile.objects.filter(user=user)
+    profile_info = Profile.objects.get(user=user)
     context = {
         'user': user,
         'profile': profile_info
