@@ -1,7 +1,7 @@
 from django.urls import path
 from .views import news_list, news_detail, homeView, ContactPageView, aboutusPageView, categoryPageView, HomePageView, \
 WorldPageView, TechPageView, EconPageView, EduPageView, SportsPageView, FinancePageView, \
-NewsUpdateView, NewsDeleteView, NewsCreateView
+NewsUpdateView, NewsDeleteView, NewsCreateView, admin_page
 
 urlpatterns = [
     path('', homeView, name='home_page'),
@@ -19,4 +19,5 @@ urlpatterns = [
     path('education/', EduPageView.as_view(), name='edu_news_page'),
     path('sports/', SportsPageView.as_view(), name='sports_news_page'),
     path('finance/', FinancePageView.as_view(), name='finance_news_page'),
+    path('adminpage/', admin_page, name='admin_page')
 ]
